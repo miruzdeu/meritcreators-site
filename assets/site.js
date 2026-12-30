@@ -44,8 +44,14 @@ let tool = DEFAULT;
 const setTool = name => {
   tool = name.trim() || DEFAULT;
   $$("[data-tool]").forEach(e => { e.textContent = tool; });
-  $$(".scr-b").forEach(e => e.style.setProperty("--fit", Math.min(30, 84 / Math.max(3, tool.length * .62)).toFixed(2)));
+  fitName();
 };
+/* Measure the name at a known size, then scale it to fill 84% of the monitor */
+const fitName = () => $$(".scr-b").forEach(e => {
+  e.style.setProperty("--fit", 10);
+  const share = $("b", e).offsetWidth / e.offsetWidth;
+  if (share) e.style.setProperty("--fit", Math.min(30, 8.4 / share).toFixed(2));
+});
 
 /* ---------- Hero player ---------- */
 const player = $("#player");
@@ -99,6 +105,7 @@ if (player) {
   });
 }
 setTool("");
+document.fonts.ready.then(fitName);
 
 /* ---------- The match ---------- */
 const cloud = $("#cloud");
